@@ -1,0 +1,60 @@
+crie um algoritmo em Java que receba do aluno as 8 notas anuais. O algoritmo deve calcular as médias bimestrais, as médias semestrais, e a média final. Ao final dos cálculos, o algoritmo deve apresentar os resultados de forma clara.
+import java.util.Scanner;
+
+public class Atividade01 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[8];
+        double media1B, media2B, media3B, media4B, mediaSem1, mediaSem2, mediaFinal;
+
+        // Leitura das 8 notas
+        System.out.println("Digite as 8 notas anuais:");
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i + 1) + ": ");
+            notas[i] = sc.nextDouble();
+        }
+
+        // Cálculos
+        media1B = (notas[0] + notas[1]) / 2;
+        media2B = (notas[2] + notas[3]) / 2;
+        mediaSem1 = (media1B + media2B) / 2;
+
+        media3B = (notas[4] + notas[5]) / 2;
+        media4B = (notas[6] + notas[7]) / 2;
+        mediaSem2 = (media3B + media4B) / 2;
+
+        mediaFinal = (mediaSem1 + mediaSem2) / 2;
+
+        // Exibição dos resultados
+        System.out.println("\nPráticas");
+        System.out.println("1º Bimestre: " + media1B);
+        System.out.println("2º Bimestre: " + media2B);
+        System.out.println("1º Semestre: " + mediaSem1);
+        System.out.println("----------------------");
+        System.out.println("3º Bimestre: " + media3B);
+        System.out.println("4º Bimestre: " + media4B);
+        System.out.println("2º Semestre: " + mediaSem2);
+        System.out.println("----------------------");
+        System.out.println("Média Final: " + mediaFinal);
+    }
+}
+Desenvolva um algoritmo em Java que receba como entrada uma temperatura em graus Celsius (°C) digitada pelo usuário. O programa deverá realizar a conversão dessa temperatura para as escalas Fahrenheit (°F) e Kelvin (K), utilizando as seguintes fórmulas de conversão
+
+import java.util.Scanner;
+
+public class Atividade02 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite a temperatura em Celsius (°C): ");
+        double celsius = sc.nextDouble();
+
+        double fahrenheit = (celsius * 9 / 5) + 32;
+        double kelvin = celsius + 273.15;
+
+        System.out.println("\nPráticas");
+        System.out.println("Temperatura em Celsius: " + celsius + " °C");
+        System.out.println("Temperatura em Fahrenheit: " + fahrenheit + " °F");
+        System.out.println("Temperatura em Kelvin: " + kelvin + " K");
+    }
+}
